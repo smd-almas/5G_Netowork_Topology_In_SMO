@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
 
@@ -14,16 +15,11 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // Remove the test user to avoid duplicate email error
-        // \App\Models\User::factory()->create([
-        //     'name'  => 'Test User',
-        //     'email' => 'test@example.com',
-        // ]);
+        // User::factory(10)->create();
 
-        // Call your other seeders here
-        $this->call([
-            TruthEdgesSeeder::class,
-            // TopologySeeder::class,   // add more seeders here later
+        User::factory()->create([
+            'name' => 'Test User',
+            'email' => 'test@example.com',
         ]);
     }
 }
